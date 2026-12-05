@@ -25,7 +25,7 @@ type FeedItem = {
 let cachedXml: string | null = null;
 let lastBuildTime = 0;
 const CACHE_TTL = 1000 * 60 * 5; // 5 minutes
-const BASE_URL = "https://dev.webpath.sjapathway.com";
+const FALLBACK_URL = "https://webpath.sjapathway.com";
 
 function escapeXml(str: string) {
   return str
@@ -57,7 +57,14 @@ const paths: PathData[] = [
   FullstackData,
 ];
 
-export async function GET() {
+export async function GET(request: Request) {
+  // Link to whichever deployment served the feed (dev or production).
+  let BASE_URL = FALLBACK_URL;
+  try {
+    BASE_URL = new URL(request.url).origin;
+  } catch {
+    /* keep the production URL */
+  }
   const now = Date.now();
 
   // Send cached version if still valid

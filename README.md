@@ -41,6 +41,14 @@ The repo, Cloudflare Worker, and `webpath.sjapathway.com` URL keep the `webpath`
 
 Empowering developers and learners to master web development through structured, community-maintained learning paths — freely, collaboratively, and without limits. Every learner is also a future contributor: pass through, learn, and leave a stone.
 
+## Design
+
+Cairn's look comes from its name: warm paper and river-stone neutrals, the SJA Pathway gold as the single accent, a Fraunces serif for headings and Instrument Sans for body text.
+
+- **Light and dark mode.** Follows your system setting by default, with a toggle in the navbar. Dark mode ("the trail at night") has its own palette rather than inverted colours.
+- **Motion with a meaning.** Stones drop and stack into a cairn on the home page, mountain ridges move with a slight parallax, each path is a trail that fills in as you scroll, and topic pages have a reading-progress line. Everything respects `prefers-reduced-motion`.
+- **Phone first.** Every page is checked at 390px wide with no horizontal scroll and tap targets of at least 44px.
+
 ## Tech Stack
 
 | Layer            | Technology                              |
@@ -48,6 +56,8 @@ Empowering developers and learners to master web development through structured,
 | Framework        | Next.js 16 (App Router, Webpack)        |
 | Language         | TypeScript 5                            |
 | UI               | React 19 + React Compiler               |
+| Motion           | Framer Motion                           |
+| Fonts            | Fraunces + Instrument Sans + JetBrains Mono (`next/font`) |
 | Styling          | Tailwind CSS 4                          |
 | Data (current)   | Static JSON in `src/data/paths/`        |
 | Data (planned)   | MongoDB Atlas via Mongoose 8            |

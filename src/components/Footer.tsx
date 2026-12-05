@@ -1,112 +1,73 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Globe, Heart } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { FaDiscord, FaGithub, FaWhatsapp } from "react-icons/fa";
+import Logo from "./Logo";
+import { paths } from "@/data";
+import { DISCORD_URL, KANBAN_URL, REPO_URL, WHATSAPP_URL } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#0F172A] border-t border-white/5 pt-20 pb-10">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-[30%] -right-[10%] w-[500px] h-[500px] bg-purple-500/10 blur-[120px] rounded-full" />
-      </div>
+    <footer className="relative z-[2] mt-24 overflow-hidden border-t border-line bg-paper-2">
+      <div className="topo absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="relative mx-auto max-w-6xl px-6 pb-10 pt-20">
+        <p className="display max-w-3xl text-4xl font-medium leading-[1.1] text-ink md:text-6xl">
+          Every learner is a future contributor. <span className="italic text-accent">Leave a stone.</span>
+        </p>
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
-          <div className="col-span-2 space-y-6">
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative w-10 h-10 overflow-hidden rounded-xl border border-white/20 shadow-2xl transition-transform group-hover:scale-110">
-                <Image
-                  src="/sjapathwaylogo.png"
-                  alt="SJA Pathway"
-                  fill
-                  className="object-cover"
-                  unoptimized
-                />
-              </div>
-              <span className="text-2xl font-black tracking-tighter text-white">
-                Web<span className="text-[#8B5CF6]">Path</span>
-              </span>
+        <div className="mt-16 grid grid-cols-2 gap-10 md:grid-cols-4">
+          <div className="col-span-2 space-y-5">
+            <Link href="/" className="inline-flex items-center gap-4" aria-label="Cairn by SJA Pathway, home">
+              <Logo size="lg" />
+              <span className="display text-3xl font-semibold">Cairn</span>
             </Link>
-            <p className="text-slate-400 text-lg leading-relaxed max-w-sm">
-              An open-source interactive roadmap for web developers.
+            <p className="max-w-sm text-ink-2">
+              A free, open-source roadmap for learning web development, built by the people who walk it.
             </p>
-            <div className="flex items-center gap-4">
-              <a
-                href="https://github.com/sja-thedude/WebPath"
-                target="_blank"
-                className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-[#8B5CF6] hover:text-white transition-all"
-              >
-                <FaGithub size={20} />
-              </a>
-              <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-[#8B5CF6] hover:text-white transition-all cursor-pointer">
-                <Globe size={20} />
-              </div>
+            <div className="flex gap-3">
+              {[
+                { href: REPO_URL, label: "GitHub", icon: <FaGithub size={19} /> },
+                { href: DISCORD_URL, label: "Discord", icon: <FaDiscord size={19} /> },
+                { href: WHATSAPP_URL, label: "WhatsApp channel", icon: <FaWhatsapp size={19} /> },
+              ].map((s) => (
+                <a
+                  key={s.href}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="grid h-11 w-11 place-items-center rounded-full border border-line bg-card text-ink-2 transition-all hover:-translate-y-1 hover:border-accent hover:text-accent"
+                >
+                  {s.icon}
+                </a>
+              ))}
             </div>
           </div>
 
-          <div className="space-y-6">
-            <h4 className="text-white font-bold uppercase tracking-[0.2em] text-sm">
-              Explore
-            </h4>
-            <div className="flex flex-col gap-4 text-sm md:text-base">
-              <Link
-                href="/paths"
-                className="text-slate-400 hover:text-[#8B5CF6] transition-colors"
-              >
-                All Paths
-              </Link>
-              <Link
-                href="/paths/frontend"
-                className="text-slate-400 hover:text-[#8B5CF6] transition-colors"
-              >
-                Frontend
-              </Link>
-              <Link
-                href="/paths/backend"
-                className="text-slate-400 hover:text-[#8B5CF6] transition-colors"
-              >
-                Backend
-              </Link>
-              <Link
-                href="/paths/fullstack"
-                className="text-slate-400 hover:text-[#8B5CF6] transition-colors"
-              >
-                Full Stack
-              </Link>
-            </div>
+          <div>
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-ink-3">Trails</h2>
+            <ul className="space-y-1">
+              <li><Link href="/paths" className="link-underline inline-block py-1.5 text-ink-2 hover:text-ink">All paths</Link></li>
+              {paths.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/paths/${p.slug}`} className="link-underline inline-block py-1.5 text-ink-2 hover:text-ink">{p.title}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="space-y-6">
-            <h4 className="text-white font-bold uppercase tracking-[0.2em] text-sm">
-              Community
-            </h4>
-            <div className="flex flex-col gap-4 text-sm md:text-base">
-              <Link
-                href="/contribute"
-                className="text-slate-400 hover:text-[#8B5CF6] transition-colors"
-              >
-                Contribute
-              </Link>
-              <a
-                href="https://github.com/sja-thedude/WebPath"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 hover:text-[#8B5CF6] transition-colors"
-              >
-                GitHub
-              </a>
-            </div>
+          <div>
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-ink-3">Community</h2>
+            <ul className="space-y-1">
+              <li><Link href="/contribute" className="link-underline inline-block py-1.5 text-ink-2 hover:text-ink">Contribute</Link></li>
+              <li><a href={KANBAN_URL} target="_blank" rel="noopener noreferrer" className="link-underline inline-block py-1.5 text-ink-2 hover:text-ink">Kanban board</a></li>
+              <li><a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="link-underline inline-block py-1.5 text-ink-2 hover:text-ink">Discord</a></li>
+              <li><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="link-underline inline-block py-1.5 text-ink-2 hover:text-ink">WhatsApp channel</a></li>
+            </ul>
           </div>
         </div>
 
-        <div className="pt-6 border-t border-white/5 flex flex-col items-center justify-center gap-4 text-center">
-          <p className="text-slate-500 text-sm font-medium tracking-wide">
-            Open Source by{" "}
-            <span className="text-white transition-colors hover:text-[#8B5CF6] cursor-default">
-              SJA Pathway
-            </span>
-          </p>
-          
+        <div className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-sm text-ink-3 sm:flex-row sm:items-center">
+          <p>MIT licensed · Built in the open by SJA Pathway and its contributors</p>
+          <a href={`${REPO_URL}/blob/dev/LICENSE`} target="_blank" rel="noopener noreferrer" className="link-underline">Licence</a>
         </div>
       </div>
     </footer>

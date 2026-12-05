@@ -1,280 +1,283 @@
 "use client";
 
 import Link from "next/link";
-import { motion, Variants, MotionProps } from "framer-motion";
+import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, BookOpen, Footprints, Mountain, SquareKanban } from "lucide-react";
+import { FaDiscord, FaWhatsapp } from "react-icons/fa";
 import { paths } from "@/data";
-import PathCard from "@/components/PathCard";
-import { Code2, Terminal, Cpu, Rocket, Sparkles } from "lucide-react"; // الأيقونات الجديدة
 import { useRSSFeed } from "@/data/xmlParser";
+import Cairn from "@/components/Cairn";
+import { makeStones } from "@/lib/stones";
+import Ridges from "@/components/Ridges";
+import PathCard from "@/components/PathCard";
+import Reveal from "@/components/Reveal";
+import { DISCORD_URL, KANBAN_URL, WHATSAPP_URL } from "@/lib/site";
+
+const heroStones = makeStones(6, 11);
+const topicCount = paths.reduce((n, p) => n + p.topics.length, 0);
+
+const words = ["Mark", "the", "way", "through"];
 
 export default function Home() {
   const { data, loading } = useRSSFeed();
-  const updates = Array.isArray(data) ? data : [];
-  const topUpdates = updates.slice(0, 3);
-  const bottomUpdates = updates.slice(3, 5);
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.3 },
-    },
-  };
-
-  const cardVariants: Variants = {
-    hidden: { y: 40, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const },
-    },
-  };
-
-  const floatingAnimation = (delay: number): MotionProps => ({
-    initial: { y: 0, opacity: 0 },
-    animate: {
-      y: [0, -20, 0],
-      opacity: 0.2,
-      transition: {
-        duration: 4,
-        repeat: Infinity,
-        delay,
-        ease: "easeInOut",
-      },
-    },
-  });
+  const updates = (Array.isArray(data) ? data : []).slice(0, 5);
 
   return (
-    <main className="min-h-screen bg-white">
-      <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6 overflow-hidden bg-[#0F172A]">
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-[#8B5CF6] rounded-full blur-[150px] opacity-10"></div>
-        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-[#6366F1] rounded-full blur-[150px] opacity-10"></div>
-
-        <motion.div
-          {...floatingAnimation(0)}
-          className="absolute top-20 left-[15%] hidden md:block"
-        >
-          <Code2 size={48} className="text-[#8B5CF6]" />
-        </motion.div>
-        <motion.div
-          {...floatingAnimation(1)}
-          className="absolute bottom-40 left-[10%] hidden md:block"
-        >
-          <Terminal size={40} className="text-[#6366F1]" />
-        </motion.div>
-        <motion.div
-          {...floatingAnimation(0.5)}
-          className="absolute top-40 right-[15%] hidden md:block"
-        >
-          <Cpu size={44} className="text-[#A855F7]" />
-        </motion.div>
-        <motion.div
-          {...floatingAnimation(1.5)}
-          className="absolute bottom-20 right-[10%] hidden md:block"
-        >
-          <Sparkles size={32} className="text-white" />
-        </motion.div>
-
-        <div className="relative z-10 w-full max-w-5xl text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-[#A855F7] text-sm font-bold mb-8"
-          >
-            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20">
-              <div className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
-              </div>
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-purple-600 dark:text-purple-400">
-                Live Updates
+    <>
+      {/* HERO */}
+      <section className="sky relative flex min-h-[100svh] items-center overflow-hidden pb-48 pt-32 md:pb-56">
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-6 md:grid-cols-[1.25fr_1fr]">
+          <div>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-card/70 px-4 py-2 text-sm text-ink-2 backdrop-blur"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
               </span>
-            </div>
-          </motion.div>
+              Free · open source · built by its learners
+            </motion.p>
 
-          <h1 className="text-5xl md:text-8xl font-black tracking-tight mb-8 leading-[1] text-white">
-            Your{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#8B5CF6] to-[#D8B4FE]">
-              Web Development
-            </span>
-            <br />
-            Journey Starts Here
-          </h1>
-
-          <p className="text-lg md:text-2xl text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed font-medium">
-            An open-source, community-driven roadmap to becoming a web
-            developer. Pick a path, learn at your own pace, and contribute along
-            the way.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <Link
-              href="/paths"
-              className="w-full sm:w-auto px-16 py-5 bg-[#7C3AED] text-white rounded-2xl font-bold hover:bg-[#6D28D9] transition-all shadow-xl shadow-purple-900/20 active:scale-95 text-center"
-            >
-              Explore Paths
-            </Link>
-
-            <Link
-              href="/contribute"
-              className="w-full sm:w-auto px-16 py-5 border-2 border-slate-700 text-slate-300 rounded-2xl font-bold hover:bg-slate-800 transition-all active:scale-95 text-center"
-            >
-              Contribute
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="container mx-auto px-6 py-32 relative bg-white">
-        <div className="relative z-10">
-          <div className="text-center mb-24">
-            <h2 className="text-4xl md:text-6xl font-black text-[#0F172A] mb-6 relative inline-block">
-              Learning Paths
+            <h1 className="display mt-7 text-[2.9rem] font-medium leading-[1.02] text-ink sm:text-6xl md:text-7xl lg:text-[5.4rem]">
+              {words.map((w, i) => (
+                <motion.span
+                  key={w}
+                  className="mr-[0.22em] inline-block"
+                  initial={{ opacity: 0, y: 40, rotate: 2 }}
+                  animate={{ opacity: 1, y: 0, rotate: 0 }}
+                  transition={{ duration: 0.8, delay: 0.1 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {w}
+                </motion.span>
+              ))}
               <motion.span
-                initial={{ width: 0 }}
-                whileInView={{ width: "80%" }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, delay: 0.5 }}
-                className="absolute -bottom-4 left-1/2 -translate-x-1/2 h-2 bg-[#8B5CF6] rounded-full"
-              ></motion.span>
-            </h2>
-
-            <p className="text-[#64748B] text-xl leading-relaxed font-medium max-w-2xl mx-auto mt-8">
-              Choose a path that matches your goals. Each path guides you from
-              fundamentals to advanced topics.
-            </p>
-          </div>
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-20"
-          >
-            {paths.map((path, index) => (
-              <motion.div
-                key={path.slug}
-                variants={cardVariants}
-                className="group relative"
+                className="inline-block italic text-accent"
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
               >
-                <span className="absolute -top-12 -left-4 text-9xl font-black text-slate-50 group-hover:text-purple-50/50 transition-colors duration-500 pointer-events-none z-0">
-                  0{index + 1}
+                web{" "}
+                <span className="relative inline-block">
+                development.
+                <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true">
+                  <motion.path
+                    d="M2 9 C 60 3, 120 3, 170 7 S 260 10, 298 4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 1.1, delay: 1.1, ease: "easeInOut" }}
+                  />
+                </svg>
                 </span>
+              </motion.span>
+            </h1>
 
-                <div className="relative z-10 transition-all duration-500 ease-out p-1 rounded-[2.5rem] bg-transparent group-hover:bg-slate-50">
-                  <PathCard path={path} />
-
-                  <div className="mt-6 h-1.5 w-0 bg-gradient-to-r from-[#8B5CF6] to-[#D8B4FE] transition-all duration-700 group-hover:w-full rounded-full"></div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="relative py-24 bg-gradient-to-b from-[#333e58] to-[#294277] rounded-t-4xl overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-gradient-to-br from-[#8B5CF6] to-[#6366F1] rounded-full blur-[150px] opacity-5"></div>
-          <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-[#06B6D4] to-[#0EA5E9] rounded-full blur-[150px] opacity-5"></div>
-        </div>
-        
-        <div className="container mx-auto px-6 relative z-10 text-center">
-          <h2 className="text-4xl md:text-6xl font-black text-white mb-6 relative inline-block">
-            Recent Updates
-            <motion.span
-              initial={{ width: 0 }}
-              whileInView={{ width: "90%" }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="absolute -bottom-4 left-1/2 -translate-x-1/2 h-2 bg-gradient-to-r from-[#06B6D4] via-[#8B5CF6] to-[#EC4899] rounded-full"
-            ></motion.span>
-          </h2>
-
-          <p className="text-[#cbd5e1] text-xl leading-relaxed font-medium max-w-2xl mx-auto mt-8">
-            Stay up to date with the latest additions and updates to our learning
-            paths. We regularly add new topics and resources to keep your learning journey fresh and relevant.
-          </p>
-
-          <div className="mt-15 space-y-10">
-            <motion.div
-              key={topUpdates.length}
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-60px" }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-20 justify-items-center"
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.7 }}
+              className="mt-8 max-w-xl text-lg leading-relaxed text-ink-2 md:text-xl"
             >
-              {loading ? (
-                <p className="text-slate-400 col-span-full text-center">Loading feed...</p>
-              ) : topUpdates.length > 0 ? (
-                topUpdates.map((item, index) => (
-                  <motion.div
-                    key={item.link}
-                    variants={cardVariants}
-                    className="group relative w-full max-w-md"
-                  >
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="relative z-10 block transition-all duration-500 ease-out p-1 rounded-[2.5rem] bg-transparent group-hover:bg-gradient-to-br group-hover:from-cyan-500/10 group-hover:to-purple-500/10 h-full"
-                    >
-                      <div className="p-6 rounded-2xl bg-gradient-to-br from-white/8 to-white/5 border border-white/15 group-hover:from-white/15 group-hover:to-white/10 group-hover:border-white/25 transition-all duration-500 h-full flex flex-col backdrop-blur-sm">
-                        <span className="absolute -top-8 -left-2 md:-top-20 md:-left-15 text-5xl md:text-9xl font-black text-slate-50 group-hover:text-cyan-400 transition-colors duration-500 pointer-events-none z-0">
-                          0{index + 1}
-                        </span>
-                        <h3 className="text-lg font-bold bg-gradient-to-r from-white to-slate-200 bg-clip-text text-transparent mb-2">{item.title}</h3>
-                        <p className="text-sm text-slate-300 flex-grow">{item.description}</p>
-                        <div className="mt-4 h-1.5 w-0 bg-gradient-to-r from-[#06B6D4] via-[#8B5CF6] to-[#EC4899] transition-all duration-700 group-hover:w-full rounded-full"></div>
-                      </div>
-                    </a>
-                  </motion.div>
-                ))
-              ) : (
-                <p className="text-slate-400 col-span-full text-center">No recent updates available</p>
-              )}
+              A cairn is a stack of stones left by hikers to mark the trail. Cairn is the same idea for learning to code:
+              pick a path, learn at your own pace, and leave a stone for whoever comes next.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.85 }}
+              className="mt-10 flex flex-col gap-3 sm:flex-row"
+            >
+              <Link
+                href="/paths"
+                className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-accent px-8 text-base font-semibold text-accent-ink shadow-soft transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              >
+                Start the trail
+                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/contribute"
+                className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-line bg-card/70 px-8 text-base font-semibold text-ink backdrop-blur transition-colors hover:border-ink"
+              >
+                Add a stone
+              </Link>
             </motion.div>
 
-            {bottomUpdates.length > 0 && (
-              <motion.div
-                key={bottomUpdates.length}
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-60px" }}
-                className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-20 justify-items-center w-full md:w-fit md:mx-auto"
-              >
-                {bottomUpdates.map((item, index) => (
-                  <motion.div
-                    key={item.link}
-                    variants={cardVariants}
-                    className="group relative w-full max-w-md mt-5 m-3"
-                  >
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="relative z-10 block transition-all duration-500 ease-out p-1 rounded-[2.5rem] bg-transparent group-hover:bg-gradient-to-br group-hover:from-cyan-500/10 group-hover:to-purple-500/10 h-full"
-                    >
-                      <div className="p-6 rounded-2xl bg-gradient-to-br from-white/8 to-white/5 border border-white/15 group-hover:from-white/15 group-hover:to-white/10 group-hover:border-white/25 transition-all duration-500 h-full flex flex-col backdrop-blur-sm">
-                        <span className="absolute -top-8 -left-2 md:-top-20 md:-left-15 text-5xl md:text-9xl font-black text-slate-50 group-hover:text-cyan-400 transition-colors duration-500 pointer-events-none z-0">
-                          0{index + 4}
-                        </span>
-                        <h3 className="text-lg font-bold bg-gradient-to-r from-white to-slate-200 bg-clip-text text-transparent mb-2">{item.title}</h3>
-                        <p className="text-sm text-slate-300 flex-grow">{item.description}</p>
-                        <div className="mt-4 h-1.5 w-0 bg-gradient-to-r from-[#06B6D4] via-[#8B5CF6] to-[#EC4899] transition-all duration-700 group-hover:w-full rounded-full"></div>
-                      </div>
-                    </a>
-                  </motion.div>
-                ))}
-              </motion.div>
-            )}
+            <motion.dl
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 1.1 }}
+              className="mt-12 flex flex-wrap gap-x-10 gap-y-4"
+            >
+              {[
+                { k: "Trails", v: paths.length },
+                { k: "Topics", v: topicCount },
+                { k: "Cost", v: "Free" },
+              ].map((s) => (
+                <div key={s.k}>
+                  <dt className="text-xs uppercase tracking-[0.18em] text-ink-3">{s.k}</dt>
+                  <dd className="display text-3xl font-medium text-ink">{s.v}</dd>
+                </div>
+              ))}
+            </motion.dl>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[300px] md:max-w-[380px]">
+            <motion.div
+              className="absolute inset-x-6 bottom-6 top-16 rounded-full bg-accent-soft blur-3xl"
+              animate={{ opacity: [0.5, 0.9, 0.5] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              aria-hidden="true"
+            />
+            <Cairn stones={heroStones} delay={0.5} className="relative w-full drop-shadow-sm" title="Six stones stacking into a cairn" />
+          </div>
+        </div>
+        <Ridges />
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
+        <Reveal>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">How the cairn grows</p>
+          <h2 className="display mt-4 max-w-3xl text-4xl font-medium leading-tight md:text-6xl">
+            Built by the people who walk it.
+          </h2>
+        </Reveal>
+        <div className="mt-16 grid gap-6 md:grid-cols-3">
+          {[
+            { icon: Footprints, t: "Pass through", d: "Follow a trail from the basics to real projects. Every topic has an explanation, code you can run, and hand-picked resources." },
+            { icon: Mountain, t: "Leave a stone", d: "Spotted a typo, a better example or a missing topic? Add it. Small contributions are what make the path easier to follow." },
+            { icon: BookOpen, t: "The trail gets clearer", d: "Stones stack instead of replacing each other, so the roadmap gets richer with every learner who passes by." },
+          ].map((s, i) => (
+            <Reveal key={s.t} delay={i * 0.12}>
+              <div className="group h-full rounded-[28px] border border-line bg-card p-8 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-soft">
+                <div className="flex items-center justify-between">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-accent-soft text-accent transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
+                    <s.icon size={24} />
+                  </span>
+                  <span className="display text-5xl font-light italic text-ink-3/30">{i + 1}</span>
+                </div>
+                <h3 className="display mt-8 text-2xl font-medium">{s.t}</h3>
+                <p className="mt-3 text-ink-2">{s.d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* PATHS */}
+      <section className="relative bg-paper-2 py-24 md:py-32">
+        <div className="topo absolute inset-0 opacity-50" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Choose your trail</p>
+              <h2 className="display mt-4 text-4xl font-medium md:text-6xl">Three ways up the mountain.</h2>
+            </div>
+            <Link href="/paths" className="group inline-flex min-h-11 items-center gap-2 font-semibold text-ink">
+              See every path <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {paths.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.1} className="h-full">
+                <PathCard path={p} index={i} />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
-      
-    </main>
+
+      {/* RECENT STONES */}
+      <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+        <Reveal>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Fresh on the trail</p>
+          <h2 className="display mt-4 text-4xl font-medium md:text-6xl">Recently placed stones.</h2>
+        </Reveal>
+        <ol className="mt-14 divide-y divide-line border-y border-line">
+          {loading
+            ? Array.from({ length: 4 }).map((_, i) => (
+                <li key={i} className="flex items-center gap-6 py-7" aria-hidden="true">
+                  <span className="skeleton h-8 w-10 rounded-lg" />
+                  <span className="flex-1 space-y-2">
+                    <span className="skeleton block h-5 w-1/3 rounded-md" />
+                    <span className="skeleton block h-4 w-2/3 rounded-md" />
+                  </span>
+                </li>
+              ))
+            : updates.length > 0
+              ? updates.map((u, i) => {
+                  let href = u.link;
+                  try {
+                    href = new URL(u.link).pathname;
+                  } catch {
+                    /* keep the original link */
+                  }
+                  return (
+                    <motion.li
+                      key={u.link}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.08, duration: 0.6 }}
+                    >
+                      <Link href={href} className="group flex items-center gap-6 py-7 transition-colors">
+                        <span className="display w-10 text-3xl font-light italic text-ink-3/50 transition-colors group-hover:text-accent">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="display block text-xl font-medium text-ink md:text-2xl">{u.title}</span>
+                          <span className="mt-1 block truncate text-ink-2">{u.description}</span>
+                        </span>
+                        <ArrowUpRight size={22} className="shrink-0 text-ink-3 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" />
+                      </Link>
+                    </motion.li>
+                  );
+                })
+              : (
+                  <li className="flex flex-col items-center py-16 text-center">
+                    <Cairn stones={makeStones(3, 4)} className="w-24" title="A small cairn" />
+                    <p className="mt-4 text-ink-2">No new stones yet. Be the first to add one on the contribute page.</p>
+                  </li>
+                )}
+        </ol>
+      </section>
+
+      {/* COMMUNITY */}
+      <section className="mx-auto max-w-6xl px-6">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[36px] bg-ink px-8 py-14 text-paper md:px-14 md:py-20">
+            <div className="absolute -right-10 bottom-0 w-56 opacity-90 md:w-72" aria-hidden="true">
+              <Cairn stones={makeStones(5, 23)} accentLast />
+            </div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Walk with others</p>
+            <h2 className="display mt-4 max-w-2xl text-4xl font-medium leading-tight md:text-5xl">
+              You don&rsquo;t have to find the way alone.
+            </h2>
+            <p className="mt-5 max-w-xl text-lg opacity-80">
+              Over 100 learners on Discord and 1,000+ following on WhatsApp. Ask questions, find a first task, and get
+              help with your first pull request.
+            </p>
+            <div className="relative mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-paper px-7 font-semibold text-ink transition-transform hover:-translate-y-0.5">
+                <FaDiscord size={20} /> Join the Discord
+              </a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full border border-paper/25 px-7 font-semibold transition-colors hover:bg-paper/10">
+                <FaWhatsapp size={20} /> Follow on WhatsApp
+              </a>
+              <a href={KANBAN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full border border-paper/25 px-7 font-semibold transition-colors hover:bg-paper/10">
+                <SquareKanban size={20} /> Pick a task
+              </a>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+    </>
   );
 }

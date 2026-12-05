@@ -1,228 +1,197 @@
 "use client";
 
-import Link from "next/link";
-import {
-  PlusCircle,
-  Link2,
-  Compass,
-  Edit3,
-  CheckCircle,
-  Code,
-  Terminal,
-  ArrowRight,
-} from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Compass, GitBranch, GitFork, GitPullRequest, Link2, PenLine, Plus, RotateCcw, SquareKanban } from "lucide-react";
+import { FaDiscord, FaWhatsapp } from "react-icons/fa";
+import Cairn from "@/components/Cairn";
+import { makeStone, makeStones, type Stone } from "@/lib/stones";
+import Reveal from "@/components/Reveal";
+import { CodeBlock } from "@/components/TopicExtras";
+import { DISCORD_URL, GOOD_FIRST_URL, KANBAN_URL, REPO_URL, WHATSAPP_URL } from "@/lib/site";
+
+const START = 4;
+const MAX = 11;
+
+const ways = [
+  { icon: PenLine, t: "Write a topic", d: "Explain something you recently learned. Fresh eyes write the clearest beginner guides." },
+  { icon: Link2, t: "Add a resource", d: "Found a tutorial, doc or video that finally made it click? Link it on the right topic." },
+  { icon: Compass, t: "Propose a path", d: "DevOps, AI, mobile, design? Open an issue and help map a brand new trail." },
+  { icon: GitBranch, t: "Improve the site", d: "Animations, accessibility, performance, search. Real Next.js work for your portfolio." },
+];
+
+const steps = [
+  { icon: SquareKanban, t: "Pick a card", d: "Open the Kanban board and choose a task. Issues labelled “good first issue” are made for first-timers. Comment to claim it." },
+  { icon: GitFork, t: "Fork and branch", d: "Fork the repo, clone it, and create a branch named for what you’re doing." },
+  { icon: PenLine, t: "Make your change", d: "Most content lives in src/data/paths/*.json. Run npm run lint and npm run build before you push." },
+  { icon: GitPullRequest, t: "Open a pull request", d: "Target the dev branch and fill in the template. A maintainer reviews it and helps you get it merged." },
+];
 
 export default function ContributePage() {
-  const ways = [
-    {
-      title: "Add Topics",
-      icon: <PlusCircle size={24} />, // تكبير الأيقونة قليلاً
-      desc: "Write content for new or existing topics in any path.",
-      color: "bg-blue-50 text-blue-600",
-    },
-    {
-      title: "Add Resources",
-      icon: <Link2 size={24} />,
-      desc: "Link helpful tutorials, docs, videos, and articles.",
-      color: "bg-purple-50 text-purple-600",
-    },
-    {
-      title: "New Paths",
-      icon: <Compass size={24} />,
-      desc: "Propose entire new learning paths (DevOps, AI, etc.).",
-      color: "bg-amber-50 text-amber-600",
-    },
-    {
-      title: "Fix & Improve",
-      icon: <Edit3 size={24} />,
-      desc: "Fix typos, improve explanations, or update outdated content.",
-      color: "bg-emerald-50 text-emerald-600",
-    },
+  const [stones, setStones] = useState<Stone[]>(() => makeStones(START, 5));
+  const added = stones.length - START;
+
+  const addStone = () => {
+    if (stones.length >= MAX) return;
+    setStones((s) => {
+      const st = makeStone(s.length, MAX);
+      return [...s, { ...st, id: `u${s.length}-${Date.now()}` }];
+    });
+  };
+
+  const messages = [
+    "Tap to add your stone.",
+    "That’s your first stone. Every contributor starts exactly here.",
+    "Two stones. The trail is already easier to follow.",
+    "It’s getting taller. Stones stack; they never replace each other.",
   ];
+  const msg = stones.length >= MAX ? "A proper cairn. Now go place a real one on GitHub." : messages[Math.min(added, messages.length - 1)];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] pb-20">
-      {/* Header Section */}
-      <div className="bg-slate-900 pt-24 pb-44 md:pt-32 md:pb-48 px-5 md:px-6 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-          <div className="absolute top-[-10%] left-[-10%] w-[70%] md:w-[40%] h-[40%] bg-indigo-500 rounded-full blur-[80px] md:blur-[120px]"></div>
-          <div className="absolute bottom-[-10%] right-[-10%] w-[70%] md:w-[40%] h-[40%] bg-blue-500 rounded-full blur-[80px] md:blur-[120px]"></div>
-        </div>
-
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h1 className="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight leading-[1.1]">
-            Contribute to <span className="text-indigo-400">WebPath</span>
-          </h1>
-          <p className="text-slate-300 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-normal">
-            WebPath is open source and community-driven. Every contribution
-            helps someone learn web development.
-          </p>
-        </div>
-      </div>
-
-      <div className="max-w-6xl mx-auto px-5 md:px-6">
-        {/* Contribution Ways Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 -mt-24 md:-mt-24 mb-16 md:mb-20">
-          {ways.map((way, i) => (
-            <div
-              key={i}
-              className="bg-white/90 backdrop-blur-md p-7 md:p-6 rounded-[2rem] border border-white shadow-xl shadow-slate-200/50 hover:translate-y-[-5px] transition-all duration-300"
-            >
-              <div
-                className={`w-12 h-12 md:w-14 md:h-14 rounded-2xl ${way.color} flex items-center justify-center mb-5 md:mb-6`}
-              >
-                {way.icon}
-              </div>
-              <h3 className="font-bold text-slate-900 text-lg md:text-xl mb-3">
-                {way.title}
-              </h3>
-              <p className="text-slate-600 text-[15px] md:text-base leading-relaxed">
-                {way.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-8 space-y-10 order-1">
-            {/* Step-by-Step Guide */}
-            <section className="bg-white p-7 md:p-10 rounded-[2rem] md:rounded-[2.5rem] border border-slate-100 shadow-sm">
-              <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-8 md:mb-10 flex items-center gap-3">
-                <Terminal className="text-indigo-600 w-7 h-7 md:w-8 md:h-8" />{" "}
-                How to Contribute
-              </h2>
-
-              <div className="space-y-12">
-                <div className="relative pl-10 border-l-2 border-slate-100">
-                  <div className="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white shadow-sm"></div>
-                  <p className="text-slate-800 text-[17px] md:text-lg font-semibold mb-4 leading-snug">
-                    Fork the repository at
-                  </p>
-                  <a
-                    href="https://github.com/sja-thedude/WebPath"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-indigo-600 hover:underline break-all font-medium text-sm md:text-base"
-                  >
-                    github.com/sja-thedude/WebPath{" "}
-                    <ArrowRight size={16} className="flex-shrink-0" />
-                  </a>
-                </div>
-
-                <div className="relative pl-10 border-l-2 border-slate-100 pb-2">
-                  <div className="absolute -left-[11px] top-0 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white shadow-sm"></div>
-                  <p className="text-slate-800 text-[17px] md:text-lg font-semibold mb-6 leading-snug">
-                    Clone your fork and create a new branch:
-                  </p>
-                  <div className="bg-slate-950 rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-2xl overflow-hidden border border-white/5">
-                    <pre className="text-indigo-300 font-mono text-[13px] sm:text-sm md:text-base leading-relaxed whitespace-pre-wrap break-all">
-                      <code className="block">
-                        {`git clone https://github.com/YOUR_USERNAME/WebPath.git
-cd WebPath/webpath
-git checkout -b feature/add-typescript-topic`}
-                      </code>
-                    </pre>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* JSON Code Example Section */}
-            <section className="bg-indigo-600 p-7 md:p-10 rounded-[2rem] md:rounded-[2.5rem] text-white overflow-hidden relative group">
-              <Code className="absolute right-[-20px] bottom-[-20px] w-48 h-48 md:w-64 md:h-64 opacity-10 group-hover:rotate-12 transition-transform duration-700" />
-              <h2 className="text-2xl md:text-3xl font-black mb-6 relative z-10">
-                Adding a New Topic
-              </h2>
-              <p className="text-indigo-50 text-base md:text-lg mb-8 max-w-lg relative z-10 leading-relaxed font-medium">
-                Topics live in JSON files under{" "}
-                <code className="bg-indigo-700/50 px-2 py-0.5 rounded text-white text-sm md:text-base border border-indigo-400/30">
-                  src/data/paths/[path-name].json
-                </code>
-              </p>
-              <div className="bg-slate-950/80 backdrop-blur-md rounded-2xl md:rounded-3xl p-6 md:p-8 border border-white/10 relative z-10">
-                <pre className="text-indigo-200 font-mono text-xs md:text-sm leading-loose overflow-x-auto">
-                  <code>{`{
-  "slug": "typescript-basics",
-  "title": "TypeScript Basics",
-  "description": "Add static typing to JavaScript.",
-  "level": "intermediate",
-  "order": 6,
-  "content": "Your markdown-style content here...",
-  "resources": [
-    { "title": "TypeScript Handbook", "url": "...", "type": "docs" }
-  ]
-}`}</code>
-                </pre>
-              </div>
-            </section>
-          </div>
-
-          <aside className="lg:col-span-4 space-y-8 order-2">
-            {/* New Path Tip */}
-            <div className="bg-white p-7 md:p-8 rounded-[2rem] border border-slate-100 shadow-sm">
-              <h2 className="text-xl font-black text-slate-900 mb-4">
-                Adding a New Path
-              </h2>
-              <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-                Create a new JSON file in{" "}
-                <code className="text-indigo-600 font-bold break-all">
-                  src/data/paths/
-                </code>{" "}
-                (e.g., <code>devops.json</code>) following the structure, then
-                import it in <code>index.ts</code>.
-              </p>
-            </div>
-
-            {/* Guidelines List */}
-            <div className="bg-slate-900 p-7 md:p-8 rounded-[2rem] md:rounded-[2.5rem] text-white">
-              <h2 className="text-xl md:text-2xl font-black mb-7 border-b border-white/10 pb-5">
-                Guidelines
-              </h2>
-              <ul className="space-y-6">
-                {[
-                  "Keep explanations clear and beginner-friendly.",
-                  "Include working code examples where possible.",
-                  "Link to official documentation as primary sources.",
-                  "Use the correct level (beginner, intermediate, advanced).",
-                  "Test your changes locally before submitting a PR.",
-                ].map((item, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-4 text-slate-300 text-[14px] md:text-base leading-relaxed group"
-                  >
-                    <div className="mt-1 flex-shrink-0">
-                      <CheckCircle
-                        size={18}
-                        className="text-indigo-400 group-hover:scale-110 transition-transform"
-                      />
-                    </div>
-                    <span className="group-hover:text-white transition-colors">
-                      {item}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* GitHub CTA */}
-            <div className="bg-gradient-to-br from-indigo-500 to-blue-600 p-8 md:p-10 rounded-[2rem] md:rounded-[2.5rem] text-white text-center shadow-2xl shadow-indigo-200">
-              <FaGithub size={50} className="mx-auto mb-6 opacity-30" />
-              <p className="font-bold text-lg md:text-xl mb-8 leading-tight">
-                Ready to make your first contribution?
-              </p>
-              <a
-                href="https://github.com/sja-thedude/WebPath"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full bg-white text-indigo-600 py-4 md:py-5 rounded-2xl font-black text-sm md:text-base hover:shadow-lg transition-all active:scale-95"
-              >
-                View on GitHub &rarr;
+    <>
+      {/* HERO with interactive cairn */}
+      <section className="sky relative overflow-hidden pb-20 pt-32 md:pt-40">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-[1.2fr_1fr]">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Contribute</p>
+            <h1 className="display mt-4 text-5xl font-medium leading-[1.04] md:text-7xl">
+              Leave a stone for <span className="italic text-accent">the next learner.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-ink-2 md:text-xl">
+              Cairn is built by the people who use it. You don&rsquo;t need to be an expert, and you don&rsquo;t need
+              permission. A typo fix counts. So does your first topic.
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <a href={KANBAN_URL} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-accent px-8 font-semibold text-accent-ink shadow-soft transition-transform hover:-translate-y-0.5">
+                <SquareKanban size={19} /> Start on the Kanban board
+              </a>
+              <a href={GOOD_FIRST_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-line bg-card/70 px-8 font-semibold text-ink transition-colors hover:border-ink">
+                Good first issues <ArrowUpRight size={17} />
               </a>
             </div>
-          </aside>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[340px]">
+            <div className="rounded-[32px] border border-line bg-card/80 p-6 shadow-soft backdrop-blur">
+              <div className="flex h-[300px] items-end justify-center">
+                <Cairn stones={stones} accentLast={added > 0} className="h-full w-auto max-w-full" title={`A cairn with ${stones.length} stones`} />
+              </div>
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={msg}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  className="mt-4 min-h-12 text-center text-sm text-ink-2"
+                  aria-live="polite"
+                >
+                  {msg}
+                </motion.p>
+              </AnimatePresence>
+              <div className="mt-2 flex gap-2">
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.95 }}
+                  onClick={addStone}
+                  disabled={stones.length >= MAX}
+                  className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-ink font-semibold text-paper transition-opacity disabled:opacity-40"
+                >
+                  <Plus size={18} /> Add a stone
+                </motion.button>
+                <button
+                  type="button"
+                  onClick={() => setStones(makeStones(START, 5))}
+                  aria-label="Reset the cairn"
+                  className="grid h-12 w-12 place-items-center rounded-full border border-line text-ink-2 transition-colors hover:text-ink"
+                >
+                  <RotateCcw size={17} />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      {/* WAYS */}
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <Reveal>
+          <h2 className="display text-4xl font-medium md:text-5xl">Ways to help</h2>
+        </Reveal>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {ways.map((w, i) => (
+            <Reveal key={w.t} delay={i * 0.08} className="h-full">
+              <div className="group h-full rounded-[26px] border border-line bg-card p-7 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-soft">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent-soft text-accent transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                  <w.icon size={22} />
+                </span>
+                <h3 className="display mt-6 text-xl font-medium">{w.t}</h3>
+                <p className="mt-2 text-ink-2">{w.d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* STEPS */}
+      <section className="relative bg-paper-2 py-20 md:py-28">
+        <div className="topo absolute inset-0 opacity-50" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-2">
+          <div className="min-w-0">
+            <Reveal>
+              <h2 className="display text-4xl font-medium md:text-5xl">Your first pull request, in four stones.</h2>
+            </Reveal>
+            <ol className="relative mt-12 space-y-10 border-l-2 border-dashed border-line pl-10">
+              {steps.map((s, i) => (
+                <Reveal key={s.t} delay={i * 0.1}>
+                  <li className="relative">
+                    <span className="absolute -left-[62px] grid h-11 w-11 place-items-center rounded-[46%_54%_50%_50%/60%_58%_42%_40%] border-4 border-paper-2 bg-card text-accent shadow-soft">
+                      <s.icon size={18} />
+                    </span>
+                    <h3 className="display text-2xl font-medium">{s.t}</h3>
+                    <p className="mt-2 text-ink-2">{s.d}</p>
+                  </li>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+          <Reveal delay={0.15} className="min-w-0">
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-ink-2">Get the code running</p>
+              <CodeBlock code={`git clone https://github.com/YOUR_USERNAME/WebPath.git\ncd WebPath\ngit checkout -b content/add-typescript-generics\nnpm install\nnpm run dev`} />
+              <p className="pt-4 text-sm font-semibold text-ink-2">A topic is one JSON object in src/data/paths/</p>
+              <CodeBlock
+                code={`{\n  "slug": "typescript-generics",\n  "title": "TypeScript Generics",\n  "description": "Write reusable, type-safe functions.",\n  "level": "intermediate",\n  "order": 7,\n  "content": "## Why generics\\n\\nGenerics let you...",\n  "resources": [\n    { "title": "TS Handbook: Generics", "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html", "type": "docs" }\n  ]\n}`}
+              />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* COMMUNITY */}
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <Reveal>
+          <h2 className="display text-4xl font-medium md:text-5xl">Stuck? Ask the people on the trail.</h2>
+          <p className="mt-4 max-w-2xl text-lg text-ink-2">Nobody gets judged for a first PR. That&rsquo;s the whole point.</p>
+        </Reveal>
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {[
+            { href: DISCORD_URL, icon: FaDiscord, t: "Discord", d: "100+ members. Questions, pairing and PR help.", cta: "Join the server" },
+            { href: WHATSAPP_URL, icon: FaWhatsapp, t: "WhatsApp channel", d: "1,000+ followers. New tasks and announcements.", cta: "Follow the channel" },
+            { href: REPO_URL, icon: GitPullRequest, t: "GitHub", d: "The code, the issues and every stone placed so far.", cta: "Open the repo" },
+          ].map((c, i) => (
+            <Reveal key={c.t} delay={i * 0.08} className="h-full">
+              <a href={c.href} target="_blank" rel="noopener noreferrer" className="group flex h-full flex-col rounded-[26px] border border-line bg-card p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/60 hover:shadow-soft">
+                <c.icon size={30} className="text-ink transition-colors group-hover:text-accent" />
+                <h3 className="display mt-6 text-2xl font-medium">{c.t}</h3>
+                <p className="mt-2 flex-1 text-ink-2">{c.d}</p>
+                <span className="mt-6 inline-flex items-center gap-1.5 font-semibold">
+                  {c.cta} <ArrowUpRight size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
