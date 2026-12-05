@@ -1,184 +1,144 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import ThemeToggle from "./ThemeToggle";
+import Logo from "./Logo";
+import { KANBAN_URL, REPO_URL } from "@/lib/site";
+
+const links = [
+  { name: "Paths", href: "/paths" },
+  { name: "Contribute", href: "/contribute" },
+];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navLinks = [
-    { name: "Paths", href: "/paths" },
-    { name: "Contribute", href: "/contribute" },
-  ];
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <nav
-      className={`fixed top-0 w-full z-[100] transition-all duration-500 ${
-        scrolled || pathname !== "/"
-          ? "py-4 bg-[#0F172A] shadow-lg border-b border-white/5"
-          : "py-6 bg-transparent border-b border-transparent"
-      }`}
-    >
-      <div className="container mx-auto px-6 flex items-center justify-between">
-        <Link
-          href="/"
-          className="flex items-center gap-3 group relative z-[110]"
-        >
-          <div className="relative w-10 h-10 overflow-hidden rounded-2xl border border-white/20 shadow-inner transition-transform group-hover:scale-110 group-active:scale-95">
-            <Image
-              src="/sjapathwaylogo.png"
-              alt="Logo"
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
-          <span
-            className="text-2xl font-black tracking-tighter transition-colors text-white"
-          >
-            Web<span className="text-[#8B5CF6]">Path</span>
-          </span>
+    <header className="fixed inset-x-0 top-0 z-[100] px-3 pt-3 md:px-6 md:pt-4">
+      <nav
+        aria-label="Main"
+        className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border px-3 py-2 transition-all duration-500 md:px-4 ${
+          scrolled
+            ? "border-line bg-card/80 shadow-soft backdrop-blur-xl"
+            : "border-transparent bg-transparent"
+        }`}
+      >
+        <Link href="/" className="group flex min-h-11 items-center gap-3 rounded-full pr-3" aria-label="Cairn by SJA Pathway, home">
+          <motion.span whileHover={{ y: -2, rotate: -2 }} transition={{ type: "spring", stiffness: 300 }}>
+            <Logo />
+          </motion.span>
+          <span className="hidden h-8 w-px bg-line sm:block" aria-hidden="true" />
+          <span className="display text-2xl font-semibold text-ink">Cairn</span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
+        <div className="hidden items-center gap-1 md:flex">
+          {links.map((l) => (
             <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-bold uppercase tracking-[0.2em] transition-all hover:text-[#8B5CF6] relative group/link text-slate-200"
+              key={l.href}
+              href={l.href}
+              className={`relative rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
+                isActive(l.href) ? "text-accent-ink" : "text-ink-2 hover:text-ink"
+              }`}
             >
-              {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#8B5CF6] transition-all group-hover/link:w-full"></span>
+              {isActive(l.href) && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 -z-10 rounded-full bg-accent"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
+              )}
+              {l.name}
             </Link>
           ))}
-
-                    <motion.a
-            href="https://github.com/sja-thedude/WebPath"
+          <a
+            href={KANBAN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            animate={{ 
-              y: [0, -4, 0],
-              boxShadow: [
-                "0 0 15px rgba(139, 92, 246, 0.3)",
-                "0 0 30px rgba(139, 92, 246, 0.6)",
-                "0 0 15px rgba(139, 92, 246, 0.3)"
-              ]
-            }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-3xl font-bold bg-white text-[#0F172A] transition-colors hover:bg-slate-50"
+            className="group inline-flex items-center gap-1 rounded-full px-4 py-2.5 text-sm font-medium text-ink-2 transition-colors hover:text-ink"
           >
-            <FaGithub size={20} />
-            <span>GitHub</span>
-          </motion.a>
+            Kanban
+            <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
         </div>
 
-        <button
-          className="md:hidden relative z-[110] w-12 h-12 flex items-center justify-center rounded-2xl transition-all active:scale-90 shadow-sm border border-white/10 bg-white/5 backdrop-blur-md cursor-pointer"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? (
-            <X size={28} className="text-white" />
-          ) : (
-            <Menu size={28} className="text-white" />
-          )}
-        </button>
-      </div>
+        <div className="flex items-center gap-2">
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-paper transition-transform hover:-translate-y-0.5 active:translate-y-0 sm:inline-flex"
+          >
+            <FaGithub size={17} /> Star on GitHub
+          </a>
+          <ThemeToggle />
+          <button
+            type="button"
+            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-card text-ink md:hidden"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </nav>
 
       <AnimatePresence>
-        {isOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-[#0F172A]/60 backdrop-blur-sm z-[100] md:hidden"
-              onClick={() => setIsOpen(false)}
-            />
-
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 w-[85%] h-full bg-[#0F172A] z-[105] shadow-[-20px_0_80px_rgba(0,0,0,0.3)] flex flex-col md:hidden"
-            >
-              <div className="flex flex-col gap-6 p-8 pt-32 h-full">
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-slate-400 mb-2">
-                  Navigation
-                </p>
-                {navLinks.map((link, idx) => (
-                  <motion.div
-                    key={link.href}
-                    initial={{ x: 20, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: 0.1 * idx }}
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={() => setIsOpen(false)}
-                      className="flex items-center justify-between p-5 rounded-[2rem] bg-white/5 text-xl font-black text-white border border-white/5 transition-all"
-                    >
-                      {link.name}
-                      <div className="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center shadow-sm">
-                        <ChevronRight className="text-[#8B5CF6]" size={20} />
-                      </div>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.25 }}
+            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-line bg-card p-3 shadow-soft md:hidden"
+          >
+            {[...links, { name: "Kanban board", href: KANBAN_URL }, { name: "GitHub", href: REPO_URL }].map((l, i) => {
+              const external = l.href.startsWith("http");
+              const cls =
+                "flex min-h-14 items-center justify-between rounded-2xl px-4 text-lg font-medium text-ink transition-colors hover:bg-paper-2";
+              return (
+                <motion.div key={l.href} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}>
+                  {external ? (
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className={cls} onClick={() => setOpen(false)}>
+                      {l.name} <ArrowUpRight size={18} className="text-ink-3" />
+                    </a>
+                  ) : (
+                    <Link href={l.href} className={cls} onClick={() => setOpen(false)}>
+                      {l.name}
+                      {isActive(l.href) && <span className="h-2 w-2 rounded-full bg-accent" />}
                     </Link>
-                  </motion.div>
-                ))}
-
-                <div className="h-px bg-slate-200 dark:bg-white/10 my-4" />
-
-                <motion.a
-                  initial={{ y: 20, opacity: 0 }}
-                  animate={{ 
-                    y: 0, 
-                    opacity: 1,
-                    boxShadow: [
-                      "0 10px 15px -3px rgba(139, 92, 246, 0.3)",
-                      "0 20px 25px -5px rgba(139, 92, 246, 0.5)",
-                      "0 10px 15px -3px rgba(139, 92, 246, 0.3)"
-                    ]
-                  }}
-                  transition={{ 
-                    opacity: { delay: 0.3 },
-                    y: { delay: 0.3 },
-                    boxShadow: { duration: 3, repeat: Infinity, ease: "easeInOut" }
-                  }}
-                  href="https://github.com/sja-thedude/WebPath"
-                  target="_blank"
-                  className="flex items-center gap-4 p-5 rounded-[2rem] bg-[#8B5CF6] text-white shadow-xl mt-auto"
-                >
-                  <FaGithub size={24} />
-                  <span className="text-lg font-bold">Star on GitHub</span>
-                </motion.a>
-              </div>
-
-              <div className="p-8 opacity-10 select-none pointer-events-none">
-                <h2 className="text-6xl font-black text-white">
-                  WEB
-                  <br />
-                  PATH
-                </h2>
-              </div>
-            </motion.div>
-          </>
+                  )}
+                </motion.div>
+              );
+            })}
+          </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </header>
   );
 }
