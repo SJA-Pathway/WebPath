@@ -8,7 +8,7 @@ Cairn is an open-source, community-built roadmap for learning web development. E
 
 - **Production**: [webpath.sjapathway.com](https://webpath.sjapathway.com)
 - **Development**: [dev.webpath.sjapathway.com](https://dev.webpath.sjapathway.com)
-- **Project Board**: [SJA-Pathway/projects/1](https://github.com/orgs/SJA-Pathway/projects/1/views/1)
+- **Kanban Board (start here)**: [SJA-Pathway/projects/1](https://github.com/orgs/SJA-Pathway/projects/1)
 - **Repository**: [github.com/SJA-Pathway/WebPath](https://github.com/SJA-Pathway/WebPath) (the repo, deployment slug, and `webpath` subdomain remain `webpath` — `Cairn` is the public-facing brand)
 
 ## Who it's for
@@ -19,6 +19,8 @@ Cairn is for self-taught developers who want a clear, free route into web develo
 
 - 💬 **Discord** (100+ members): [discord.gg/N2hvaYvQDS](https://discord.gg/N2hvaYvQDS). Ask questions, find a task, and get help with your first PR.
 - 📢 **WhatsApp channel** (1,000+ followers): [SJA Pathway on WhatsApp](https://whatsapp.com/channel/0029Vb6wksoL7UVaeAyIRA1N). Announcements and new tasks.
+
+**👉 Start here: [Kanban board](https://github.com/orgs/SJA-Pathway/projects/1)**. Pick any card in the To Do column.
 
 New here? Start with an issue labelled [`good first issue`](https://github.com/SJA-Pathway/WebPath/labels/good%20first%20issue) and read [CONTRIBUTING.md](./CONTRIBUTING.MD).
 
