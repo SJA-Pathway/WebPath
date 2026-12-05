@@ -7,6 +7,8 @@ Never contributed to open source before? You're exactly who this is for. Most ta
 
 ## Find a Task
 
+**👉 Start here: [Kanban board](https://github.com/orgs/SJA-Pathway/projects/1)**
+
 1. Browse issues labelled [`good first issue`](https://github.com/SJA-Pathway/WebPath/labels/good%20first%20issue), or check the [project board](https://github.com/orgs/SJA-Pathway/projects/1/views/1) and [TASKS.md](./TASKS.md).
 2. Comment on the issue to claim it so nobody else picks it up.
 3. Stuck or not sure where to start? Ask in our [Discord](https://discord.gg/N2hvaYvQDS). Follow the [WhatsApp channel](https://whatsapp.com/channel/0029Vb6wksoL7UVaeAyIRA1N) for new tasks.
