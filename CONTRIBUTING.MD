@@ -3,7 +3,15 @@
 Thank you for your interest in contributing to WebPath!
 This project is built by the community, for the community, and any contribution counts.
 
-Contributions are endless — here's how you can help:
+Never contributed to open source before? You're exactly who this is for. Most tasks are writing and improving learning topics, so you don't need to be an expert.
+
+## Find a Task
+
+**👉 Start here: [Kanban board](https://github.com/orgs/SJA-Pathway/projects/1)**
+
+1. Browse issues labelled [`good first issue`](https://github.com/SJA-Pathway/WebPath/labels/good%20first%20issue), or check the [project board](https://github.com/orgs/SJA-Pathway/projects/1/views/1) and [TASKS.md](./TASKS.md).
+2. Comment on the issue to claim it so nobody else picks it up.
+3. Stuck or not sure where to start? Ask in our [Discord](https://discord.gg/N2hvaYvQDS). Follow the [WhatsApp channel](https://whatsapp.com/channel/0029Vb6wksoL7UVaeAyIRA1N) for new tasks.
 
 ## Ways to Contribute
 
@@ -42,7 +50,7 @@ git clone https://github.com/YOUR_USERNAME/WebPath.git
 cd WebPath
 ```
 
-3. Install dependencies:
+3. Install dependencies (Node.js 22+):
 
 ```bash
 npm install
@@ -77,7 +85,14 @@ git commit -m "feat: add feature"
 git push origin feature/your-feature
 ```
 
-5. Open a Pull Request
+5. Before you open the PR, check it builds:
+
+```bash
+npm run lint
+npm run build
+```
+
+6. Open a Pull Request **against the `dev` branch** (not `main`) and fill in the PR template.
 
 ## Reporting Issues
 
@@ -90,8 +105,8 @@ If you find a bug or problem:
 
 ## Deployment
 
-- Push to main → Vercel auto-deploys frontend + API routes
-- Set environment variables (e.g., `MONGODB_URI`) in the Vercel dashboard
+- The site runs on **Cloudflare Workers**. `dev` deploys to [dev.webpath.sjapathway.com](https://dev.webpath.sjapathway.com) and `main` deploys to [webpath.sjapathway.com](https://webpath.sjapathway.com).
+- Maintainers merge `dev` into `main` for releases. Contributors only need to target `dev`.
 
 ---
 

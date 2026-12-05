@@ -1,62 +1,193 @@
 @import "tailwindcss";
-@import "tailwindcss";
 
-@theme {
-  --color-brand-50: #FAF7F2;
-  --color-brand-100: #F5EFE6;
-  --color-brand-400: #D4AA7C;
-  --color-brand-500: #C49A6C;
-  --color-brand-600: #7B5235;
-  --color-brand-700: #5C3D23;
+/* Cairn design tokens.
+   Light: sunlit paper and river stone. Dark: the trail at night, re-picked (not inverted).
+   One accent, the SJA Pathway gold, used sparingly. */
 
-  --color-ink: #3D2918;
-  --color-ink-secondary: #5C3D23;
-  --color-ink-tertiary: #7B5235;
-  --color-ink-inverse: #ffffff;
-
-  --color-surface: #ffffff;
-  --color-surface-secondary: #f8fafc;
-  --color-surface-tertiary: #f1f5f9;
-
-  --color-border: #e2e8f0;
-
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
-  --font-mono: var(--font-mono);
-
-  --animate-fade-in: fade-in 0.5s ease-out forwards;
-  --animate-shimmer: shimmer 2s linear infinite;
-
-/* ============ NAVBAR ============ */
-/* .navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+:root {
+  --paper: #f5f1e8;
+  --paper-2: #ece5d6;
+  --card: #fffdf8;
+  --ink: #1f1b16;
+  --ink-2: #4a4238;
+  --ink-3: #6f6557;
+  --line: #ddd3c2;
+  --accent: #8a5a14;
+  --accent-soft: #f1e2c4;
+  --accent-ink: #ffffff;
+  --stone-a: #b7ab97;
+  --stone-b: #978b77;
+  --stone-c: #786d5c;
+  --stone-d: #cfc5b3;
+  --stone-shine: rgba(255, 255, 255, 0.45);
+  --ridge-1: #e6dccb;
+  --ridge-2: #d6c9b3;
+  --ridge-3: #c2b398;
+  --sky: radial-gradient(1200px 600px at 75% -10%, #f6e4bf 0%, transparent 60%);
+  --shadow: 0 1px 2px rgba(31, 27, 22, 0.05), 0 12px 32px -12px rgba(31, 27, 22, 0.18);
+  --code-bg: #1d1a16;
+  --code-ink: #f1e6d6;
+  color-scheme: light;
 }
 
-  @keyframes fade-in {
-    0% { opacity: 0; transform: translateY(10px); }
-    100% { opacity: 1; transform: translateY(0); }
+:root[data-theme="dark"] {
+  --paper: #13120f;
+  --paper-2: #1b1915;
+  --card: #201e19;
+  --ink: #efe9dd;
+  --ink-2: #c9c0b0;
+  --ink-3: #9c9282;
+  --line: #34302a;
+  --accent: #e2b658;
+  --accent-soft: #38291a;
+  --accent-ink: #1a1206;
+  --stone-a: #6c6457;
+  --stone-b: #575045;
+  --stone-c: #443e36;
+  --stone-d: #7d7466;
+  --stone-shine: rgba(255, 240, 220, 0.14);
+  --ridge-1: #1d1b17;
+  --ridge-2: #24211c;
+  --ridge-3: #2c2822;
+  --sky: radial-gradient(1000px 520px at 78% -12%, #3a2d17 0%, transparent 62%);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  --code-bg: #0d0c0a;
+  --code-ink: #efe4d2;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #13120f;
+    --paper-2: #1b1915;
+    --card: #201e19;
+    --ink: #efe9dd;
+    --ink-2: #c9c0b0;
+    --ink-3: #9c9282;
+    --line: #34302a;
+    --accent: #e2b658;
+    --accent-soft: #38291a;
+    --accent-ink: #1a1206;
+    --stone-a: #6c6457;
+    --stone-b: #575045;
+    --stone-c: #443e36;
+    --stone-d: #7d7466;
+    --stone-shine: rgba(255, 240, 220, 0.14);
+    --ridge-1: #1d1b17;
+    --ridge-2: #24211c;
+    --ridge-3: #2c2822;
+    --sky: radial-gradient(1000px 520px at 78% -12%, #3a2d17 0%, transparent 62%);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+    --code-bg: #0d0c0a;
+    --code-ink: #efe4d2;
+    color-scheme: dark;
   }
-  @keyframes shimmer {
-    100% { transform: translateX(100%); }
-  }
 }
 
-.bg-gradient-brand {
-  background: linear-gradient(to right, var(--color-brand-600), var(--color-brand-500));
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-code: var(--code-bg);
+  --color-code-ink: var(--code-ink);
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-soft: var(--shadow);
 }
 
-.shadow-brand {
-  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2), 0 4px 6px -2px rgba(37, 99, 235, 0.1);
+html {
+  background: var(--paper);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
-.bg-shimmer {
-  background: linear-gradient(90deg, var(--color-surface-tertiary) 0%, var(--color-border) 50%, var(--color-surface-tertiary) 100%);
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.65;
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* Paper grain: a tiny inline SVG noise, no network request. */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+:root[data-theme="dark"] .grain { mix-blend-mode: screen; opacity: 0.25; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .grain { mix-blend-mode: screen; opacity: 0.25; }
+}
+
+.sky { background: var(--sky); }
+
+.display {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+/* Topographic contour lines used as a section texture. */
+.topo {
+  background-image: repeating-radial-gradient(
+    circle at 20% 30%,
+    transparent 0 22px,
+    color-mix(in oklab, var(--line) 70%, transparent) 22px 23px
+  );
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--paper-2) 0%, var(--line) 50%, var(--paper-2) 100%);
   background-size: 200% 100%;
-  animation: shimmer 2s linear infinite;
-} */
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s ease;
+}
+.link-underline:hover { background-size: 100% 1.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
