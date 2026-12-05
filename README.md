@@ -1,5 +1,7 @@
 # Cairn — by SJA Pathway
 
+### ▶️ Live: **[webpath.sjapathway.com](https://webpath.sjapathway.com)**
+
 > **Mark the way through web development.**
 
 Cairn is an open-source, community-built roadmap for learning web development. Every contributor adds a stone — every learner finds the way.
@@ -8,6 +10,17 @@ Cairn is an open-source, community-built roadmap for learning web development. E
 - **Development**: [dev.webpath.sjapathway.com](https://dev.webpath.sjapathway.com)
 - **Project Board**: [SJA-Pathway/projects/1](https://github.com/orgs/SJA-Pathway/projects/1/views/1)
 - **Repository**: [github.com/SJA-Pathway/WebPath](https://github.com/SJA-Pathway/WebPath) (the repo, deployment slug, and `webpath` subdomain remain `webpath` — `Cairn` is the public-facing brand)
+
+## Who it's for
+
+Cairn is for self-taught developers who want a clear, free route into web development, especially people who can't pay for a bootcamp. It's also a friendly first open-source project: most of the work is writing and improving topics, so you don't need to be an expert to make a real contribution.
+
+## Community
+
+- 💬 **Discord** (100+ members): [discord.gg/N2hvaYvQDS](https://discord.gg/N2hvaYvQDS). Ask questions, find a task, and get help with your first PR.
+- 📢 **WhatsApp channel** (1,000+ followers): [SJA Pathway on WhatsApp](https://whatsapp.com/channel/0029Vb6wksoL7UVaeAyIRA1N). Announcements and new tasks.
+
+New here? Start with an issue labelled [`good first issue`](https://github.com/SJA-Pathway/WebPath/labels/good%20first%20issue) and read [CONTRIBUTING.md](./CONTRIBUTING.MD).
 
 ## Why "Cairn"?
 
@@ -51,8 +64,8 @@ WebPath/  # repo name; the product is "Cairn"
 │   │   ├── page.tsx                    # Landing page
 │   │   ├── globals.css                 # Tailwind + global styles
 │   │   ├── icon.png                    # Favicon
-│   │   ├── api/
-│   │   │   └── test/route.ts           # Sample API route
+│   │   ├── feed.xml/
+│   │   │   └── route.ts                # RSS feed of topics
 │   │   ├── contribute/
 │   │   │   └── page.tsx                # Contribution guide
 │   │   └── paths/
@@ -65,10 +78,15 @@ WebPath/  # repo name; the product is "Cairn"
 │   │   ├── Navbar.tsx
 │   │   ├── Footer.tsx
 │   │   ├── PathCard.tsx
-│   │   └── TopicCard.tsx
+│   │   ├── PathsClient.tsx             # Paths listing with search + filters
+│   │   ├── PillFilter.tsx
+│   │   ├── SearchBar.tsx
+│   │   ├── TopicCard.tsx
+│   │   └── TopicsListSection.tsx
 │   └── data/
 │       ├── index.ts                    # `getPath` / `getTopic` helpers
 │       ├── types.ts                    # Path / Topic / Resource interfaces
+│       ├── xmlParser.ts                # Builds the RSS feed
 │       └── paths/
 │           ├── frontend.json
 │           ├── backend.json
@@ -93,7 +111,7 @@ Each path contains multiple topics with explanations, code examples, and curated
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 22+
 - npm 10+
 
 ### Setup
@@ -223,4 +241,4 @@ See [TASKS.md](./TASKS.md) and the [GitHub project board](https://github.com/org
 
 ## License
 
-Open Source by [SJA Pathway](https://github.com/SJA-Pathway).
+[MIT](./LICENSE) © SJA Pathway. Free to use, share and build on.
