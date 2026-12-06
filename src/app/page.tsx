@@ -253,7 +253,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6">
         <Reveal>
           <div className="relative overflow-hidden rounded-[36px] bg-ink px-8 py-14 text-paper md:px-14 md:py-20">
-            <div className="absolute -right-10 bottom-0 w-56 opacity-90 md:w-72" aria-hidden="true">
+            <div className="absolute -right-10 bottom-0 hidden w-72 opacity-90 md:block" aria-hidden="true">
               <Cairn stones={makeStones(5, 23)} accentLast />
             </div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Walk with others</p>
